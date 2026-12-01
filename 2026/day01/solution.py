@@ -1,19 +1,13 @@
 #!/usr/bin/env python3
 
 from pathlib import Path
+from collections import Counter
+from math import prod
 
 def solution(file_name: str, part: int):
-    inputs = Path(__file__).with_name(file_name).read_text()
-
-    ids = []
-
-    for line in inputs.splitlines():
-        ids.append(int(line))
-    freqs = {x: ids.count(x) for x in set(ids)}
-    freqs_sorted = sorted(freqs.items(), key=lambda x: x[1], reverse=True)
-    most_freq_product = freqs_sorted[0][0] * freqs_sorted[1][0] * freqs_sorted[2][0]
-    least_freq_product = freqs_sorted[-1][0] * freqs_sorted[-2][0] * freqs_sorted[-3][0]
-    return most_freq_product if part == 1 else least_freq_product
+    ids = map(int, Path(__file__).with_name(file_name).read_text().split())
+    ranked = [i for i, _ in Counter(ids).most_common()]
+    return prod(ranked[:3] if part == 1 else ranked[-3:])
 
 sample_part1_expected = 186276
 sample_part1_actual = solution("sample.txt", 1)
