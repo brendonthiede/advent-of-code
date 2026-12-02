@@ -21,9 +21,7 @@ def solution(file_name: str):
     longest_distance = 0
     current_color = "r"
     while remaining:
-        print(f"Remaining: {remaining}, current_color: {current_color}")
         color = max(remaining, key=lambda c: distance_to_color(current_color, c))
-        print(color)
         # Measure the distance to color from current_color, then add 6 for each additional occurrence
         longest_distance += distance_to_color(current_color, color) + (remaining.pop(color) - 1) * 6
         current_color = color
