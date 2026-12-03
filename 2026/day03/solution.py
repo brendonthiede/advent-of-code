@@ -1,11 +1,10 @@
 #!/usr/bin/env python3
 
 from pathlib import Path
-from collections import Counter
 
 def solution(file_name: str):
-    forest = [list(row) for row in Path(__file__).with_name(file_name).read_text().strip().splitlines()]
-    trees = {(c, r) for r, row in enumerate(forest) for c, cell in enumerate(row) if cell == "#"}
+    lines = Path(__file__).with_name(file_name).read_text().strip().splitlines()
+    trees = {(x, y) for y, row in enumerate(lines) for x, cell in enumerate(row) if cell == "#"}
     squares = 0
     rotated_squares = 0
     for x, y in trees:
