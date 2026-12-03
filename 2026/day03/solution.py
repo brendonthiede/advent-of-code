@@ -5,26 +5,16 @@ from collections import Counter
 
 def solution(file_name: str):
     forest = [list(row) for row in Path(__file__).with_name(file_name).read_text().strip().splitlines()]
-    squares = 0
-
-    for r, row in enumerate(forest):
-        for c, cell in enumerate(row):
-            if cell != "#":
-                continue
-            for c2 in range(c + 1, len(row)):
-                if row[c2] != "#":
-                    continue
-                d = c2 - c
-                if r + d < len(forest) and c2 < len(forest[r + d]) and forest[r + d][c] == "#" and forest[r + d][c2] == "#":
-                    squares += 1
-
     trees = {(c, r) for r, row in enumerate(forest) for c, cell in enumerate(row) if cell == "#"}
+    squares = 0
     rotated_squares = 0
     for x, y in trees:
         for x2, y2 in trees:
             a, b = x2 - x, y2 - y
             if a > 0 and b >= 0 and (x - b, y + a) in trees and (x2 - b, y2 + a) in trees:
                 rotated_squares += 1
+                if b == 0:
+                    squares += 1
 
     return [squares, rotated_squares]
 
