@@ -2,30 +2,29 @@
 
 from pathlib import Path
 
+def pattern_length(barcode: str) -> int:
+    for p in range(1, len(barcode) + 1):
+        if all(len(set(barcode[i::p]) - {"?"}) <= 1 for i in range(p)):
+            return p
+    return 1
+
 def solution(file_name: str):
     lines = Path(__file__).with_name(file_name).read_text().strip().splitlines()
-    trees = {(x, y) for y, row in enumerate(lines) for x, cell in enumerate(row) if cell == "#"}
-    squares = 0
-    rotated_squares = 0
-    for x, y in trees:
-        for x2, y2 in trees:
-            a, b = x2 - x, y2 - y
-            if a > 0 and b >= 0 and (x - b, y + a) in trees and (x2 - b, y2 + a) in trees:
-                rotated_squares += 1
-                if b == 0:
-                    squares += 1
-
-    return [squares, rotated_squares]
+    total = 0
+    for barcode in lines:
+        total += pattern_length(barcode)
+    singular_barcode = "".join(lines)
+    return [total, pattern_length(singular_barcode)]
 
 sample = solution("sample.txt")
 
-sample_part1_expected = 1
+sample_part1_expected = 31
 assert sample[0] == sample_part1_expected, f"Part 1: expected {sample_part1_expected}, got {sample[0]}"
 
 answers = solution("input.txt")
 print("Answer for part 1:", answers[0])
 
-sample_part2_expected = 5
+sample_part2_expected = 16
 assert sample[1] == sample_part2_expected, f"Part 2: expected {sample_part2_expected}, got {sample[1]}"
 
 print("Answer for part 2:", answers[1])
